@@ -190,7 +190,7 @@ The SDK automatically applies themes from the Sovendus backend, including gradie
 - **Radial** - Circular gradients with configurable center and radius
 - **Angular** - Sweep gradients around a center point
 
-Gradients are applied to containers, product boxes, buttons, savings badges, and banners. When no gradient is configured, the SDK falls back to solid background colors.
+Gradients are applied to containers, product boxes, buttons, savings badges, banners, and the image container of list layout 4. When no gradient is configured, the SDK falls back to solid background colors.
 
 ### Layout Options
 
@@ -203,6 +203,7 @@ Layout modes are determined by the API response - no integrator action required.
 | 1         | Horizontal Slider | Swipeable pager with page indicators, offer advantages inline in each card (default) |
 | 2         | Vertical List     | Cards stacked vertically                         |
 | 3         | Carousel          | Stacked card deck with arrow navigation and animated transitions |
+| 4         | Card Stack Large  | Card deck like layout 3 with a full-width image container on top of each card; its background is set per product |
 
 **Banner Layouts** (`banner.template.layoutId`):
 
@@ -276,9 +277,9 @@ let consumerData = ConsumerData(
     firstName: "Max",
     lastName: "Mustermann", 
     email: "customer@example.com",
-    country: "DE",
-    zipCode: "10115",
+    zipcode: "10115",
     city: "Berlin",
+    country: "DE",
     hasConsent: true // Customer's privacy consent
 )
 
@@ -632,6 +633,31 @@ class CheckoutSuccessViewController: UIViewController {
 ---
 
 ## Changelog
+
+### 1.6.0 (2026-11-30)
+
+**New**
+- Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement.
+- Carousel and Card Stack Large cards can be swiped left and right, in addition to the arrows.
+
+**Changed**
+- Offer cards have even spacing and image sizes across all list layouts.
+- `VoucherBenefitsView` loads again when its traffic numbers, sandbox flag, consumer data or order data change while it is on screen.
+- `VoucherBenefitsView` renders nothing when loading fails instead of showing a loading spinner. `onStateChanged(.error)` fires as before.
+- Offer and banner links carry the salutation as `Mr.` / `Mrs.` instead of `Herr` / `Frau`.
+
+**Fixed**
+- A missing field in the content no longer hides the whole component.
+- Links inside the banner text go through `onLinkOpened`.
+- Consumer data in offer and banner links is fully percent-encoded, so characters such as `+`, `@` and `&` arrive unchanged.
+- Blank `ConsumerData` values count as not provided.
+- Offer advantages text and carousel arrows take their color from the theme.
+- Theme line heights, headline wrapping, name placeholders in the banner title and button alignment in the vertical list.
+
+**Improved**
+- Banner SVG artwork is rendered without JavaScript.
+
+---
 
 ### 1.5.0 (2026-08-25)
 

@@ -18,11 +18,13 @@ Add the SDK to your `build.gradle.kts`:
 
 ```kotlin
 dependencies {
-    implementation("com.sovendus:android-sdk:1.4.1")
+    implementation("com.sovendus:android-sdk:1.5.0")
 }
 ```
 
-**Requirements:** Android API 24+, Kotlin 2.1.0+, Jetpack Compose (for Compose integration)
+**Requirements:** Android API 24+, `compileSdk` 36+, Android Gradle Plugin 8.9.1+, Kotlin 2.1.0+, Jetpack Compose (for Compose integration)
+
+A lower `compileSdk` or plugin version fails the build at `checkDebugAarMetadata`. The AndroidX libraries the SDK uses require the same versions.
 
 ---
 
@@ -82,10 +84,12 @@ returns for that `trafficMediumNumber`.
 
 ## Step 4: Test Your Integration
 
-Use sandbox mode to test without production credentials:
+Add `.sandbox(true)` to get test content. Use the traffic numbers Sovendus gave you; the placeholder numbers shown here return nothing:
 
 ```kotlin
 val testConfig = SovendusConfig.Builder()
+    .trafficSourceNumber(123)
+    .trafficMediumNumber(456)
     .sandbox(true)  // Uses test data
     .build()
 
@@ -519,6 +523,7 @@ The SDK supports layout modes controlled by Sovendus backend via `template.layou
 | 1         | Horizontal Slider | Swipeable pager with page indicators; offer advantages render inline in the card (default) |
 | 2         | Vertical List     | Two-column cards stacked vertically              |
 | 3         | Carousel          | Stacked card deck with arrow navigation and animated transitions |
+| 4         | Card Stack Large  | The layout 3 card deck with a 180 dp image area on top of each card; the area's background colour or gradient is set per offer |
 
 > **Changed in 1.4.0 — Layout 1 (Horizontal Slider):** the info icon and its slide-up
 > advantages overlay were removed. `offerAdvantages.mobile` now renders directly in the card
@@ -603,6 +608,30 @@ medium number via the backend.
 ---
 
 ## Changelog
+
+### 1.5.0 (2026-11-30)
+
+**New**
+- Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement.
+- Carousel and Card Stack Large cards can be swiped left and right, in addition to the arrows.
+
+**Changed**
+- Traffic numbers are required in sandbox mode too: `SovendusConfig.Builder().build()` throws unless `trafficSourceNumber()` and `trafficMediumNumber()` are set. Pass the numbers Sovendus gave you (see Step 4: Test Your Integration).
+- Offer cards have even spacing and image sizes across all list layouts.
+
+**Deprecated**
+- `SovendusComposeView.OnDismissListener`. It is never invoked and will be removed in the next major version.
+
+**Fixed**
+- A missing field in the content no longer hides the whole component, and a Lottie animation that fails to load falls back to its image.
+- Rotating the screen no longer reloads the content or reports `Success` twice.
+- Placements with the same `trafficMediumNumber` but a different `trafficSourceNumber` or `sandbox` setting each load their own offers.
+- Links inside the banner text go through `onLinkOpened`.
+- Privacy policy and imprint links open without consumer data in the URL.
+- Offer advantages text follows the theme typography and color.
+- Button alignment in the vertical list, dashed card divider and spacing before punctuation in banner text.
+
+---
 
 ### 1.4.1 (2026-09-28)
 
