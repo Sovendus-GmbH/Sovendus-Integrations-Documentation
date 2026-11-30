@@ -638,30 +638,24 @@ class CheckoutSuccessViewController: UIViewController {
 
 **New**
 - Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement.
-- Swipe navigation in the carousel and Card Stack Large layouts: the front card can be swiped left and right. The arrows remain.
-- `ConsumerData` and `OrderData` conform to `Hashable`.
+- Carousel and Card Stack Large cards can be swiped left and right, in addition to the arrows.
 
 **Changed**
-- Offer cards have even spacing and image sizes in the slider, carousel and Card Stack Large layouts. All slider cards are as tall as the tallest one, with the button at the bottom.
-- Offer and banner links carry the salutation as `Mr.` / `Mrs.` in every country instead of `Herr` / `Frau`. The salutation placeholder in the banner title is filled the same way.
+- Offer cards have even spacing and image sizes across all list layouts.
+- `VoucherBenefitsView` loads again when its traffic numbers, sandbox flag, consumer data or order data change while it is on screen.
+- `VoucherBenefitsView` renders nothing when loading fails instead of showing a loading spinner. `onStateChanged(.error)` fires as before.
+- Offer and banner links carry the salutation as `Mr.` / `Mrs.` instead of `Herr` / `Frau`.
 
 **Fixed**
-- A single missing field in the content no longer hides the whole component. The rest renders, and a missing or failed image shows a placeholder.
-- `VoucherBenefitsView` renders nothing when loading fails instead of showing a loading spinner indefinitely. `onStateChanged(.error)` fires as before.
-- `VoucherBenefitsView` loads again when it receives a config with a different traffic source or medium number, sandbox flag, consumer data or order data while on screen. A config that only changes the font applies without a new request.
-- Links inside the banner text go through `onLinkOpened` when a custom link handler is set.
-- Consumer data appended to offer and banner links is fully percent-encoded, so characters such as `+`, `@`, `&` and spaces arrive unchanged.
-- Blank or whitespace-only `ConsumerData` values count as not provided, and a provided `phone` is taken into account when requesting content.
-- Name placeholders in the banner title are removed when no consumer data is set, without leaving extra spaces.
-- Offer advantages text takes its color from the Sovendus theme configuration for your placement.
-- Carousel and Card Stack Large arrows take their color from the Sovendus theme configuration for your placement.
-- A theme line height gives exactly that line height on multi-line text instead of being added to the font's own.
-- The list headline and the inline banner title use the full width, so they wrap later.
-- Vertical list: the button is pinned to the bottom of the card, so buttons align across cards, and a tall image keeps a gap to the card's bottom edge.
-- Backgrounds configured with a gradient only are applied.
+- A missing field in the content no longer hides the whole component.
+- Links inside the banner text go through `onLinkOpened`.
+- Consumer data in offer and banner links is fully percent-encoded, so characters such as `+`, `@` and `&` arrive unchanged.
+- Blank `ConsumerData` values count as not provided.
+- Offer advantages text and carousel arrows take their color from the theme.
+- Theme line heights, headline wrapping, name placeholders in the banner title and button alignment in the vertical list.
 
 **Improved**
-- Banner SVG artwork is rendered without JavaScript and cannot navigate away from the banner. SMIL and CSS animations are unaffected.
+- Banner SVG artwork is rendered without JavaScript.
 
 ---
 

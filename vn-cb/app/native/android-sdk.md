@@ -612,33 +612,24 @@ medium number via the backend.
 ### 1.5.0 (2026-11-30)
 
 **New**
-- Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement. Earlier versions show these placements as the slider layout.
-- Swipe navigation in the carousel and Card Stack Large layouts: the front card can be swiped left and right. The arrows remain.
+- Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement.
+- Carousel and Card Stack Large cards can be swiped left and right, in addition to the arrows.
 
 **Changed**
-- `SovendusConfig.Builder().build()` throws `IllegalStateException` unless both `trafficSourceNumber()` and `trafficMediumNumber()` are set, in sandbox mode too. Sandbox mode no longer falls back to built-in numbers. Pass the numbers Sovendus gave you; `sandbox(true)` still returns test content for them (see Step 4: Test Your Integration).
-- Offer cards have even spacing and image sizes across the slider, vertical list and carousel layouts. Landscape images on slider cards are shown whole instead of cropped.
-- When a placement has no offers, the message in `LoadingState.Error` is "No content available".
-- The SDK declares its build requirements: `compileSdk` 36 or higher and Android Gradle Plugin 8.9.1 or higher. Both already applied to every earlier version, so no action is required if your app builds today (see Step 1: Installation).
+- Traffic numbers are required in sandbox mode too: `SovendusConfig.Builder().build()` throws unless `trafficSourceNumber()` and `trafficMediumNumber()` are set. Pass the numbers Sovendus gave you (see Step 4: Test Your Integration).
+- Offer cards have even spacing and image sizes across all list layouts.
 
 **Deprecated**
-- `SovendusComposeView.OnDismissListener`. The SDK never calls it. It will be removed in the next major version.
+- `SovendusComposeView.OnDismissListener`. It is never invoked and will be removed in the next major version.
 
 **Fixed**
-- A single missing field in the content no longer hides the whole component. The rest renders, and a missing or failed image shows a placeholder.
-- A banner or product whose Lottie animation fails to load shows its image instead of an empty box.
-- `onStateChanged` reports `Success` once after a screen rotation instead of twice.
-- Rotating the screen no longer repeats the content request while a load is running or after it has finished.
-- Two placements with the same `trafficMediumNumber` but a different `trafficSourceNumber` or `sandbox` setting each load their own offers.
-- `debugMode()` applies to every load instead of keeping the setting of the first placement until the app restarts.
-- Links inside the banner text go through `onLinkOpened` when a custom link handler is set.
-- Privacy policy and imprint links in the footer open the plain URL without consumer data. Product and banner links are unchanged.
-- A link that fails to open is logged without its URL.
-- Offer advantages text takes its font size, weight, line height and color from the Sovendus theme configuration for your placement.
-- Vertical list: the button is pinned to the bottom of the card, so buttons align across cards.
-- The dashed card divider has the same dash length on every screen density.
-- No extra space before punctuation in banner text.
-- Config error messages name the correct builder methods (`trafficSourceNumber()`, `trafficMediumNumber()`).
+- A missing field in the content no longer hides the whole component, and a Lottie animation that fails to load falls back to its image.
+- Rotating the screen no longer reloads the content or reports `Success` twice.
+- Placements with the same `trafficMediumNumber` but a different `trafficSourceNumber` or `sandbox` setting each load their own offers.
+- Links inside the banner text go through `onLinkOpened`.
+- Privacy policy and imprint links open without consumer data in the URL.
+- Offer advantages text follows the theme typography and color.
+- Button alignment in the vertical list, dashed card divider and spacing before punctuation in banner text.
 
 ---
 
