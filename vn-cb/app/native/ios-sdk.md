@@ -190,7 +190,7 @@ The SDK automatically applies themes from the Sovendus backend, including gradie
 - **Radial** - Circular gradients with configurable center and radius
 - **Angular** - Sweep gradients around a center point
 
-Gradients are applied to containers, product boxes, buttons, savings badges, and banners. When no gradient is configured, the SDK falls back to solid background colors.
+Gradients are applied to containers, product boxes, buttons, savings badges, banners, and the image container of list layout 4. When no gradient is configured, the SDK falls back to solid background colors.
 
 ### Layout Options
 
@@ -203,6 +203,7 @@ Layout modes are determined by the API response - no integrator action required.
 | 1         | Horizontal Slider | Swipeable pager with page indicators, offer advantages inline in each card (default) |
 | 2         | Vertical List     | Cards stacked vertically                         |
 | 3         | Carousel          | Stacked card deck with arrow navigation and animated transitions |
+| 4         | Card Stack Large  | Card deck like layout 3 with a full-width image container on top of each card; its background is set per product |
 
 **Banner Layouts** (`banner.template.layoutId`):
 
@@ -276,9 +277,9 @@ let consumerData = ConsumerData(
     firstName: "Max",
     lastName: "Mustermann", 
     email: "customer@example.com",
-    country: "DE",
-    zipCode: "10115",
+    zipcode: "10115",
     city: "Berlin",
+    country: "DE",
     hasConsent: true // Customer's privacy consent
 )
 
@@ -632,6 +633,37 @@ class CheckoutSuccessViewController: UIViewController {
 ---
 
 ## Changelog
+
+### 1.6.0 (2026-11-30)
+
+**New**
+- Card Stack Large benefits layout, automatically rendered when configured by Sovendus for your placement.
+- Swipe navigation in the carousel and Card Stack Large layouts: the front card can be swiped left and right. The arrows remain.
+- `ConsumerData` and `OrderData` conform to `Hashable`.
+
+**Changed**
+- Offer cards have even spacing and image sizes in the slider, carousel and Card Stack Large layouts. All slider cards are as tall as the tallest one, with the button at the bottom.
+- Offer and banner links carry the salutation as `Mr.` / `Mrs.` in every country instead of `Herr` / `Frau`. The salutation placeholder in the banner title is filled the same way.
+
+**Fixed**
+- A single missing field in the content no longer hides the whole component. The rest renders, and a missing or failed image shows a placeholder.
+- `VoucherBenefitsView` renders nothing when loading fails instead of showing a loading spinner indefinitely. `onStateChanged(.error)` fires as before.
+- `VoucherBenefitsView` loads again when it receives a config with a different traffic source or medium number, sandbox flag, consumer data or order data while on screen. A config that only changes the font applies without a new request.
+- Links inside the banner text go through `onLinkOpened` when a custom link handler is set.
+- Consumer data appended to offer and banner links is fully percent-encoded, so characters such as `+`, `@`, `&` and spaces arrive unchanged.
+- Blank or whitespace-only `ConsumerData` values count as not provided, and a provided `phone` is taken into account when requesting content.
+- Name placeholders in the banner title are removed when no consumer data is set, without leaving extra spaces.
+- Offer advantages text takes its color from the Sovendus theme configuration for your placement.
+- Carousel and Card Stack Large arrows take their color from the Sovendus theme configuration for your placement.
+- A theme line height gives exactly that line height on multi-line text instead of being added to the font's own.
+- The list headline and the inline banner title use the full width, so they wrap later.
+- Vertical list: the button is pinned to the bottom of the card, so buttons align across cards, and a tall image keeps a gap to the card's bottom edge.
+- Backgrounds configured with a gradient only are applied.
+
+**Improved**
+- Banner SVG artwork is rendered without JavaScript and cannot navigate away from the banner. SMIL and CSS animations are unaffected.
+
+---
 
 ### 1.5.0 (2026-08-25)
 
